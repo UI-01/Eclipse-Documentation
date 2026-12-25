@@ -1,1 +1,566 @@
-# Eclipse UI A minimal, dark-themed Roblox UI library with a clean layout, customizable elements, smooth animations, and a compact interface. --- ## Contents - [Overview](#overview) - [Features](#features) - [Theme Configuration](#theme-configuration) - [Getting Started](#getting-started) - [Window & Tabs](#window--tabs) - [Groups](#groups) - [UI Elements](#ui-elements) - [Toggle](#toggle) - [Slider](#slider) - [Dropdown](#dropdown) - [Color Picker](#color-picker) - [Textbox](#textbox) - [Keybind](#keybind) - [Button](#button) - [Notifications](#notifications) - [Tooltips](#tooltips) - [Menu Controls](#menu-controls) - [Example](#example) - [Notes](#notes) --- ## Overview Eclipse UI is a lightweight Roblox interface library designed around a minimal dark aesthetic. The library features a sidebar navigation system, organized groups, interactive UI elements, and a customizable accent color. ## Features - Minimal dark interface. - Sidebar tab navigation. - Two-column group layout. - Draggable main window. - Automatic UI scaling. - Animated transitions. - Toggle elements. - Sliders. - Dropdown menus. - Color picker. - Textboxes. - Keybind selector. - Customizable buttons. - Notification system. - Hover tooltips. - Mobile visibility toggle. --- ## Theme Configuration The library uses a centralized configuration table called `CFG`. | Property | Default Value | |---|---| | MainColor | RGB(14, 14, 14) | | SecondaryColor | RGB(26, 26, 26) | | AccentColor | RGB(189, 172, 255) | | TextColor | RGB(200, 200, 200) | | TextDark | RGB(120, 120, 120) | | StrokeColor | RGB(40, 40, 40) | | Font | Enum.Font.Code | | BaseSize | 600 × 450 | ### Changing the theme Change the values inside the `CFG` table to customize the appearance. For example: ```lua AccentColor = Color3.fromRGB(189, 172, 255) ``` --- ## Getting Started The library uses a chain-based structure to create tabs, groups, and elements. The general structure is: ```lua local Tab = Library:Tab("Tab Name", IconID) local Group = Tab:Group("Group Name") ``` You can then add elements to the group. --- ## Window & Tabs ### Creating a tab ```lua local MainTab = Library:Tab("Main", 98159911363596) ``` **Parameters:** | Parameter | Description | |---|---| | Name | Tab name | | IconID | Roblox image asset ID | Each tab creates its own page inside the main window. Only one tab is displayed at a time. --- ## Groups Groups organize elements into separate sections. ### Creating a group ```lua local MainGroup = MainTab:Group("Main Settings") ``` Groups automatically alternate between the left and right columns. --- ## UI Elements All elements are created using the group returned by `Tab:Group()`. ### 1. Toggle Creates an interactive on/off switch. ```lua MainGroup:Toggle({ Name = "Example Toggle", Tooltip = "Enable or disable this option", Callback = function(Value) print(Value) end }) ``` **Configuration:** | Property | Description | |---|---| | Name | Element name | | Tooltip | Optional hover description | | Risky | Changes the label to a warning color | | Callback | Runs when toggled | The callback returns a boolean: - `true` = Enabled - `false` = Disabled --- ### 2. Slider Creates a draggable value slider. ```lua MainGroup:Slider({ Name = "Example Slider", Min = 0, Max = 100, Default = 50, Unit = "%", Callback = function(Value) print(Value) end }) ``` **Configuration:** | Property | Description | |---|---| | Name | Slider name | | Min | Minimum value | | Max | Maximum value | | Default | Starting value | | Unit | Optional value suffix | | Tooltip | Optional hover description | | Callback | Runs when the value changes | The slider automatically updates its fill and displayed value. --- ### 3. Dropdown Creates a selection menu with multiple options. ```lua MainGroup:Dropdown({ Name = "Example Dropdown", Options = { "Option 1", "Option 2", "Option 3" }, Default = "Option 1", Callback = function(Value) print(Value) end }) ``` **Configuration:** | Property | Description | |---|---| | Name | Dropdown name | | Options | Available selections | | Default | Initial selection | | Tooltip | Optional hover description | | Callback | Runs when an option is selected | --- ### 4. Color Picker Creates a color selection interface. ```lua MainGroup:ColorPicker({ Name = "Example Color", Default = Color3.fromRGB(255, 255, 255), Callback = function(Color) print(Color) end }) ``` **Configuration:** | Property | Description | |---|---| | Name | Color picker name | | Default | Starting color | | Tooltip | Optional hover description | | Callback | Runs when the selected color changes | The color picker includes: - Saturation and brightness selection. - Hue selection. - Color preview. --- ### 5. Textbox Creates a text input field. ```lua MainGroup:Textbox({ Name = "Example Textbox", Placeholder = "Enter text...", Callback = function(Text) print(Text) end }) ``` **Configuration:** | Property | Description | |---|---| | Name | Textbox name | | Placeholder | Placeholder text | | Tooltip | Optional hover description | | Callback | Runs when the textbox loses focus | --- ### 6. Keybind Creates a customizable keyboard binding. ```lua MainGroup:Keybind({ Name = "Example Keybind", Default = Enum.KeyCode.Insert, Callback = function(Key) print(Key) end }) ``` **Configuration:** | Property | Description | |---|---| | Name | Keybind name | | Default | Starting keyboard key | | Tooltip | Optional hover description | | Callback | Runs when a new key is selected | --- ### 7. Button Creates a clickable button. ```lua MainGroup:Button({ Name = "Example Button", Callback = function() print("Button clicked") end }) ``` **Configuration:** | Property | Description | |---|---| | Name | Button text | | Variant | Button appearance | | Tooltip | Optional hover description | | Callback | Runs when clicked | #### Button Variants | Variant | Appearance | |---|---| | Default | Standard dark button | | Primary | Accent-colored button | | Danger | Red button | Example: ```lua MainGroup:Button({ Name = "Primary Button", Variant = "Primary", Callback = function() print("Clicked") end }) ``` --- ## Notifications Eclipse UI includes a notification system. ### Usage ```lua Library:Notify("Hello!") ``` ### Notification Types ```lua Library:Notify("Operation completed", "success") Library:Notify("Warning message", "warning") Library:Notify("Normal notification") ``` | Type | Appearance | |---|---| | success | Green indicator | | warning | Red indicator | | Default | Accent-colored indicator | Notifications automatically disappear after approximately three seconds. --- ## Tooltips Tooltips provide additional information when hovering over supported elements. To add one, use the `Tooltip` property: ```lua MainGroup:Toggle({ Name = "Example", Tooltip = "This is an example tooltip" }) ``` Tooltips are supported by the UI elements that expose the `Tooltip` configuration property. --- ## Menu Controls ### Menu Key The default menu visibility key is: ```lua Library.MenuKey = Enum.KeyCode.Insert ``` Pressing the configured key toggles the main window's visibility. ### Mobile Toggle The interface also creates a floating mobile button that can show or hide the main window. ### Window Dragging The main window can be repositioned by dragging its main frame. ### Automatic Scaling The interface adjusts its scale according to the current viewport size. --- ## Example Here's an example demonstrating the library's element structure: ```lua local MainTab = Library:Tab("Main", 98159911363596) local MainGroup = MainTab:Group("General") MainGroup:Toggle({ Name = "Example Toggle", Callback = function(Value) print(Value) end }) MainGroup:Slider({ Name = "Example Slider", Min = 0, Max = 100, Default = 50, Callback = function(Value) print(Value) end }) MainGroup:Dropdown({ Name = "Example Dropdown", Options = {"First", "Second", "Third"}, Default = "First", Callback = function(Value) print(Value) end }) MainGroup:Button({ Name = "Example Button", Callback = function() print("Clicked!") end }) ``` --- ## Notes - The library is client-side and uses Roblox GUI and input services. - UI elements are created dynamically. - Callbacks allow developers to connect UI interactions to their own functionality. - The current implementation uses `CoreGui` as the ScreenGui parent. - For a standard Roblox Studio experience, use `PlayerGui` from a LocalScript instead of directly parenting to `CoreGui`. - The library's current implementation is the reference for the documented API. Some advanced behaviors may require additional implementation. --- ## Credits **Eclipse UI** A minimal Roblox UI library. Built with Lua and Roblox's GUI services.
+
+
+# Script UI — Documentation
+
+A lightweight Roblox UI library featuring a dark interface, purple accents, tabs, grouped elements, and customizable controls.
+
+---
+
+## Table of Contents
+
+1. Overview
+2. Configuration
+3. Getting Started
+4. Tabs
+5. Groups
+6. Toggle
+7. Slider
+8. Dropdown
+9. Color Picker
+10. Textbox
+11. Keybind
+12. Buttons
+13. Notifications
+14. Menu Controls
+15. Example
+16. Implementation Notes
+
+---
+
+## 1. Overview
+
+The UI library includes:
+
+- Dark interface with purple accents
+- Automatic UI scaling
+- Draggable main window
+- Multiple tabs
+- Two-column group layout
+- Toggle controls
+- Sliders
+- Dropdowns
+- Color pickers
+- Textboxes
+- Keybind selectors
+- Button variants
+- Tooltips
+- Notifications
+- Mobile visibility toggle
+
+---
+
+## 2. Configuration
+
+The library uses a configuration table named `CFG`.
+
+| Property | Default | Description |
+|---|---|---|
+| MainColor | RGB(14,14,14) | Main background |
+| SecondaryColor | RGB(26,26,26) | Secondary background |
+| AccentColor | RGB(189,172,255) | Purple accent |
+| TextColor | RGB(200,200,200) | Main text |
+| TextDark | RGB(120,120,120) | Dimmed text |
+| StrokeColor | RGB(40,40,40) | Element borders |
+| Font | Enum.Font.Code | Default font |
+| BaseSize | 600 × 450 | Base window size |
+
+---
+
+## 3. Getting Started
+
+The library object is named `Library`.
+
+After loading the library, you can create tabs and groups using its methods.
+
+```lua
+local Library = -- Your UI library source
+
+local Tab = Library:Tab("Main", 123456789)
+
+local Group = Tab:Group("General")
+```
+
+The examples below use the same API structure as the source.
+
+---
+
+## 4. Tabs
+
+### `Library:Tab(name, icon)`
+
+Creates a new tab and returns functions for creating groups.
+
+| Parameter | Type | Description |
+|---|---|---|
+| name | String | Tab name |
+| icon | Number | Tab icon asset ID |
+
+**Example:**
+
+```lua
+local Main = Library:Tab("Main", 123456789)
+
+local Visuals = Library:Tab("Visuals", 123456789)
+
+local Misc = Library:Tab("Misc", 123456789)
+```
+
+---
+
+## 5. Groups
+
+### `Tab:Group(title)`
+
+Creates a group inside the selected tab.
+
+Groups alternate between the left and right columns.
+
+**Example:**
+
+```lua
+local MainGroup = Main:Group("General")
+
+local SettingsGroup = Main:Group("Settings")
+```
+
+Groups return the element functions used to add controls.
+
+---
+
+## 6. Toggle
+
+### `Group:Toggle(cfg)`
+
+Creates an on/off toggle.
+
+**Configuration:**
+
+| Property | Type | Description |
+|---|---|---|
+| Name | String | Toggle name |
+| Tooltip | String | Optional tooltip |
+| Risky | Boolean | Risk indicator option |
+| Callback | Function | Called with the toggle state |
+
+**Example:**
+
+```lua
+Group:Toggle({
+    Name = "Enabled",
+
+    Tooltip = "Enable this option",
+
+    Callback = function(value)
+        print(value)
+    end
+})
+```
+
+**Returned methods:**
+
+```lua
+Toggle:Set(true)
+
+Toggle:Set(false)
+```
+
+The returned object supports `Set(value)`.
+
+---
+
+## 7. Slider
+
+### `Group:Slider(cfg)`
+
+Creates a slider for selecting a numerical value.
+
+**Configuration:**
+
+| Property | Type | Description |
+|---|---|---|
+| Name | String | Slider name |
+| Min | Number | Minimum value |
+| Max | Number | Maximum value |
+| Default | Number | Starting value |
+| Unit | String | Optional value suffix |
+| Tooltip | String | Optional tooltip |
+| Callback | Function | Called when the value changes |
+
+**Example:**
+
+```lua
+Group:Slider({
+    Name = "Volume",
+
+    Min = 0,
+
+    Max = 100,
+
+    Default = 50,
+
+    Unit = "%",
+
+    Callback = function(value)
+        print(value)
+    end
+})
+```
+
+---
+
+## 8. Dropdown
+
+### `Group:Dropdown(cfg)`
+
+Creates a dropdown menu with selectable options.
+
+**Configuration:**
+
+| Property | Type | Description |
+|---|---|---|
+| Name | String | Dropdown name |
+| Options | Table | Available options |
+| Default | String | Default selection |
+| Tooltip | String | Optional tooltip |
+| Callback | Function | Called when an option is selected |
+
+**Example:**
+
+```lua
+Group:Dropdown({
+    Name = "Priority",
+
+    Options = {
+        "Closest",
+        "Health",
+        "Distance"
+    },
+
+    Default = "Closest",
+
+    Callback = function(value)
+        print(value)
+    end
+})
+```
+
+---
+
+## 9. Color Picker
+
+### `Group:ColorPicker(cfg)`
+
+Creates a color selection control.
+
+**Configuration:**
+
+| Property | Type | Description |
+|---|---|---|
+| Name | String | Picker name |
+| Default | Color3 | Starting color |
+| Tooltip | String | Optional tooltip |
+| Callback | Function | Called with the selected Color3 |
+
+**Example:**
+
+```lua
+Group:ColorPicker({
+    Name = "Box Color",
+
+    Default = Color3.fromRGB(255, 255, 255),
+
+    Callback = function(color)
+        print(color)
+    end
+})
+```
+
+---
+
+## 10. Textbox
+
+### `Group:Textbox(cfg)`
+
+Creates a textbox for user input.
+
+**Configuration:**
+
+| Property | Type | Description |
+|---|---|---|
+| Name | String | Textbox name |
+| Placeholder | String | Placeholder text |
+| Tooltip | String | Optional tooltip |
+| Callback | Function | Called when input loses focus |
+
+**Example:**
+
+```lua
+Group:Textbox({
+    Name = "Username",
+
+    Placeholder = "Enter text...",
+
+    Callback = function(text)
+        print(text)
+    end
+})
+```
+
+---
+
+## 11. Keybind
+
+### `Group:Keybind(cfg)`
+
+Creates a keybind selector.
+
+**Configuration:**
+
+| Property | Type | Description |
+|---|---|---|
+| Name | String | Keybind name |
+| Default | Enum.KeyCode | Starting key |
+| Tooltip | String | Optional tooltip |
+| Callback | Function | Called when the selected key changes |
+
+**Example:**
+
+```lua
+Group:Keybind({
+    Name = "Menu Key",
+
+    Default = Enum.KeyCode.Insert,
+
+    Callback = function(key)
+        print(key.Name)
+    end
+})
+```
+
+**Note:** The current implementation handles selecting a new key. It does not invoke this callback when the selected key is pressed.
+
+---
+
+## 12. Buttons
+
+### `Group:Button(cfg)`
+
+Creates a clickable button.
+
+**Configuration:**
+
+| Property | Type | Description |
+|---|---|---|
+| Name | String | Button text |
+| Variant | String | Button style |
+| Tooltip | String | Optional tooltip |
+| Callback | Function | Called when clicked |
+
+### Available Variants
+
+| Variant | Appearance |
+|---|---|
+| Default | Secondary background |
+| Primary | Purple accent |
+| Danger | Red background |
+
+**Default Button:**
+
+```lua
+Group:Button({
+    Name = "Button",
+
+    Callback = function()
+        print("Clicked")
+    end
+})
+```
+
+**Primary Button:**
+
+```lua
+Group:Button({
+    Name = "Primary",
+
+    Variant = "Primary",
+
+    Callback = function()
+        print("Primary clicked")
+    end
+})
+```
+
+**Danger Button:**
+
+```lua
+Group:Button({
+    Name = "Danger",
+
+    Variant = "Danger",
+
+    Callback = function()
+        print("Danger clicked")
+    end
+})
+```
+
+---
+
+## 13. Notifications
+
+### `Library:Notify(message, type)`
+
+Displays a notification on the screen.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|---|---|---|
+| message | String | Notification text |
+| type | String | Notification style |
+
+### Available Types
+
+- `success` — Green indicator
+- `warning` — Red indicator
+- Default — Purple accent
+
+**Examples:**
+
+```lua
+Library:Notify("Successfully loaded!", "success")
+
+Library:Notify("Something went wrong!", "warning")
+
+Library:Notify("Welcome!")
+```
+
+Notifications automatically disappear after approximately three seconds.
+
+---
+
+## 14. Menu Controls
+
+### Menu Key
+
+The default menu key is `Insert`.
+
+You can change it using:
+
+```lua
+Library.MenuKey = Enum.KeyCode.Insert
+```
+
+Pressing the configured key toggles the main window's visibility.
+
+### Mobile Toggle
+
+The library also creates a floating button.
+
+Clicking it toggles the main window's visibility.
+
+---
+
+## 15. Complete Example
+
+This example demonstrates the available UI elements together.
+
+```lua
+local Main = Library:Tab("Main", 123456789)
+
+local General = Main:Group("General")
+
+General:Toggle({
+    Name = "Enabled",
+
+    Callback = function(value)
+        print(value)
+    end
+})
+
+General:Slider({
+    Name = "Volume",
+
+    Min = 0,
+
+    Max = 100,
+
+    Default = 50,
+
+    Unit = "%",
+
+    Callback = function(value)
+        print(value)
+    end
+})
+
+General:Dropdown({
+    Name = "Priority",
+
+    Options = {
+        "Closest",
+        "Health",
+        "Distance"
+    },
+
+    Default = "Closest",
+
+    Callback = function(value)
+        print(value)
+    end
+})
+
+General:ColorPicker({
+    Name = "Color",
+
+    Default = Color3.fromRGB(255, 255, 255),
+
+    Callback = function(color)
+        print(color)
+    end
+})
+
+General:Textbox({
+    Name = "Input",
+
+    Placeholder = "Enter something...",
+
+    Callback = function(text)
+        print(text)
+    end
+})
+
+General:Keybind({
+    Name = "Menu Key",
+
+    Default = Enum.KeyCode.Insert,
+
+    Callback = function(key)
+        print(key.Name)
+    end
+})
+
+General:Button({
+    Name = "Click Me",
+
+    Callback = function()
+        print("Button clicked!")
+    end
+})
+```
+
+---
+
+## 16. Implementation Notes
+
+- The library currently creates its `ScreenGui` under `CoreGui`. For a standard Roblox Studio experience, use `PlayerGui` from a LocalScript instead.
+- The slider implementation does not currently return a setter object.
+- The toggle implementation returns an object with a `Set(value)` method.
+- The keybind callback runs when the selected key changes, not when that key is pressed.
+- The color picker should be tested with its configured default color to confirm the initial picker display.
+- The example UI is created in the same source file as the library. Separate the library from the demo when turning it into a reusable module.
+
+---
+
+**End of Documentation**
+
