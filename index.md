@@ -73,7 +73,7 @@ The library object is named `Library`.
 After loading the library, you can create tabs and groups using its methods.
 
 ```lua
-local Library = -- Your UI library source
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/UI-01/Eclipse/main/main.lua"))()
 
 local Tab = Library:Tab("Main", 123456789)
 
